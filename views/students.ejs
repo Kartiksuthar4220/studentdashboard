@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students | Student Manager</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <%- include("partials/navbar") %>
+    <main class="container">
+    <section class="page-heading">
+    <div>
+       <p class="eyebrow">DIRECTORY</p>
+        <h1>All students</h1>
+        <p class="muted">Student details, course enrollment, fees, and performance.</p>
+        </div>
+        <span class="count-pill"><%= students.length %> students</span>
+        </section>
+
+        <section class="table-card" aria-label="Student records">
+        <div class="table-scroll">
+        <table>
+        <thead>
+        <tr>
+        <th scope="col">ID</th>
+        <th scope="col">Student</th>
+        <th scope="col">Course</th>
+        <th scope="col">Age</th>
+        <th scope="col">Marks</th>
+        <th scope="col">Performance</th>
+        <th scope="col">Fees status</th>
+        </tr>
+        </thead>
+        <tbody>
+       <% students.forEach((student) => { %>
+        <tr>
+        <td class="id-cell"><%= student.id %></td>
+        <td>
+        <a class="student-link" href="/students/<%= student.id %>"><%= student.name %></a>
+        </td>
+        <td><%= student.course %></td>
+        <td><%= student.age %></td>
+        <td><strong><%= student.marks %></strong></td>
+        <td>
+        <% if (student.marks >= 80) { %>
+        <span class="badge badge-excellent">Excellent</span>
+        <% } else if (student.marks >= 50) { %>
+        <span class="badge badge-average">Average</span>
+        <% } else { %>
+        <span class="badge badge-needs-work">Needs Improvement</span>
+        <% } %>
+        </td>
+        <td>
+        <% if (student.feesPaid) { %>
+        <span class="badge badge-paid">Paid</span>
+    <% } else { %>
+        <span class="badge badge-pending">Pending</span>
+    <% } %>
+        </td>
+        </tr>
+            <% }) %>
+                </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <%- include("partials/footer") %>
+</body>
+</html>
